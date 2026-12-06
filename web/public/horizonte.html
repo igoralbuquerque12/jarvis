@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="description" content="Centro Universitário Horizonte — Portal Acadêmico, Ensino a Distância (EaD) em Nuvem e Infraestrutura Inteligente." />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Centro Universitário Horizonte — Portal Acadêmico &amp; EaD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO RÁPIDA PARA DEMONSTRAÇÃO AO VIVO DE CI/CD (GITHUB ACTIONS)
+    // =========================================================================
+
+    // [DEMO CI/CD] ALTERE ESTA LINHA NA APRESENTAÇÃO AO VIVO
+    const BANNER_AVISO_TEXTO = "Matrículas Abertas 2027/1 — Plataforma EaD 100% em Nuvem (AWS)";
+
+    // [DEMO CI/CD] CAMINHOS DAS IMAGENS (troque facilmente para outro arquivo em ./assets/)
+    const IMAGEM_HERO_CAMPUS = "./assets/banner-campus.png";
+    const IMAGEM_SECAO_EAD   = "./assets/banner-ead.png";
+
+    // [DEMO CI/CD] VERSÃO EXIBIDA NO RODAPÉ INSTITUCIONAL
+    const VERSAO_DEPLOY = "Versão 1.0.0 — Deploy automatizado via GitHub Actions";
+  </script>
+
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --royal: #1D4ED8;
+      --royal-hover: #1E40AF;
+      --royal-tint: rgba(29, 78, 216, 0.08);
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --emerald: #059669;
+      --emerald-tint: rgba(5, 150, 105, 0.11);
+      --emerald-on-dark: #34D399;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --shadow-media: 0 24px 56px -18px rgba(15, 23, 42, 0.24);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--royal);
+      scrollbar-color: var(--border-strong) var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(29, 78, 216, 0.16);
+      color: var(--navy);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--royal);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4vw, 40px);
+    }
+
+    /* -----------------------------------------------------------------------
+       1. Banner de Aviso Institucional (Destaque para Demo CI/CD)
+       ----------------------------------------------------------------------- */
+    .announcement-bar {
+      background-color: var(--royal);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .announcement-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 46px;
+      padding-block: 10px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .announcement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--emerald-on-dark);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      animation: statusPulse 2.4s var(--ease-out) infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes statusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .announcement-text {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: #FFFFFF;
+    }
+
+    /* -----------------------------------------------------------------------
+       2. Navbar Institucional
+       ----------------------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background-color: var(--royal-tint);
+      color: var(--royal);
+    }
+
+    .nav-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition:
+        background-color 0.18s var(--ease-out),
+        border-color 0.18s var(--ease-out),
+        color 0.18s var(--ease-out),
+        transform 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      font-size: 0.84rem;
+      padding: 10px 16px;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      background-color: var(--royal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--royal-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background-color: #F1F5F9;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 14px 20px 20px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+    }
+
+    .mobile-nav-list .nav-link {
+      width: 100%;
+      padding: 11px 12px;
+    }
+
+    /* -----------------------------------------------------------------------
+       3. Hero Principal (Campus Tecnológico)
+       ----------------------------------------------------------------------- */
+    .hero {
+      padding-block: clamp(44px, 6vw, 76px) clamp(52px, 7vw, 84px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      align-items: center;
+      gap: clamp(32px, 4.5vw, 56px);
+    }
+
+    .hero-title {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.6vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 52ch;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .proof-item strong {
+      color: var(--navy);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-icon {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .hero-media {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--navy);
+      box-shadow: var(--shadow-media);
+      animation: heroReveal 0.65s var(--ease-out) both;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0.88;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-media figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      background-color: var(--navy);
+      color: #E2E8F0;
+      font-size: 0.82rem;
+    }
+
+    .media-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--emerald-on-dark);
+      white-space: nowrap;
+    }
+
+    /* -----------------------------------------------------------------------
+       4. Seção de Destaque da EaD + 3 Cards
+       ----------------------------------------------------------------------- */
+    .ead-section {
+      padding-block: clamp(56px, 7vw, 92px);
+      background-color: var(--navy);
+      color: #F8FAFC;
+    }
+
+    .ead-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 24px 48px;
+      margin-bottom: 34px;
+    }
+
+    .ead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.9vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .ead-description {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #CBD5E1;
+      max-width: 56ch;
+    }
+
+    .ead-showcase {
+      margin: 0 0 32px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: #0B1222;
+    }
+
+    .ead-showcase img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 470px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .ead-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 26px 24px;
+      border-radius: var(--radius-md);
+      background-color: var(--navy-soft);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background-color: rgba(29, 78, 216, 0.24);
+      color: #93C5FD;
+      flex-shrink: 0;
+    }
+
+    .feature-icon--emerald {
+      background-color: rgba(5, 150, 105, 0.22);
+      color: var(--emerald-on-dark);
+    }
+
+    .feature-metric {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: rgba(5, 150, 105, 0.18);
+      color: var(--emerald-on-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .feature-card h3 {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: #CBD5E1;
+    }
+
+    /* -----------------------------------------------------------------------
+       5. Ecossistema Acadêmico & Status Cloud (Destinos dos links da Navbar)
+       ----------------------------------------------------------------------- */
+    .systems-section {
+      padding-block: clamp(52px, 6.5vw, 80px);
+    }
+
+    .systems-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 44px);
+      align-items: start;
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      margin: 0 0 26px;
+      max-width: 56ch;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    .portal-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .portal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
+    }
+
+    .portal-row:hover {
+      border-color: var(--royal);
+      box-shadow: var(--shadow-card);
+    }
+
+    .portal-row h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .portal-row p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .status-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .status-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--emerald-tint);
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .status-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .status-service {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .status-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--emerald);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-footnote {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* -----------------------------------------------------------------------
+       6. Rodapé Institucional
+       ----------------------------------------------------------------------- */
+    .site-footer {
+      background-color: var(--navy);
+      color: #CBD5E1;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-block: 44px 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-name {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      margin: 0;
+      max-width: 48ch;
+      font-size: 0.88rem;
+      color: #94A3B8;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      font-size: 0.83rem;
+      color: #94A3B8;
+    }
+
+    .deploy-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: #E2E8F0;
+    }
+
+    /* -----------------------------------------------------------------------
+       Feedback Toast (links fictícios sem backend)
+       ----------------------------------------------------------------------- */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 380px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-media);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--emerald-on-dark);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* -----------------------------------------------------------------------
+       Responsividade
+       ----------------------------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .ead-header,
+      .systems-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ead-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-actions .btn-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ead-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .portal-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-media figcaption {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .pulse-dot,
+      .hero-media {
+        animation: none;
+      }
+      .btn,
+      .feature-card,
+      .portal-row,
+      .toast {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Banner de Aviso Institucional -->
+  <div class="announcement-bar" role="region" aria-label="Aviso institucional">
+    <div class="container announcement-inner">
+      <span class="announcement-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Aviso Institucional
+      </span>
+      <p id="banner-aviso-texto" class="announcement-text">
+        Matrículas Abertas 2027/1 — Plataforma EaD 100% em Nuvem (AWS)
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#inicio" class="brand" aria-label="Centro Universitário Horizonte — Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 16.5H21" stroke="#34D399" stroke-width="2" stroke-linecap="round" />
+            <path d="M5.5 16.5C5.5 12.634 8.41 9.5 12 9.5C15.59 9.5 18.5 12.634 18.5 16.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <path d="M12 4.5V7" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+            <path d="M6.8 6.8L8.4 8.4" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+            <path d="M17.2 6.8L15.6 8.4" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Centro Universitário Horizonte</span>
+          <span class="brand-sub">Portal Acadêmico &amp; EaD</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#portal-aluno">Portal do Aluno</a></li>
+          <li><a class="nav-link" href="#ead-nacional">EaD Nacional</a></li>
+          <li><a class="nav-link" href="#erp-academico">ERP Acadêmico</a></li>
+          <li>
+            <a class="nav-link" href="#status-cloud">
+              <span class="nav-status-dot" aria-hidden="true"></span>
+              Status Cloud
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="btn btn-primary btn-sm btn-desktop"
+          data-demo-action="Portal do Aluno (SSO Institucional)"
+        >
+          Acessar Portal
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Abrir menu de navegação"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7H20" />
+            <path d="M4 12H20" />
+            <path d="M4 17H20" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul class="mobile-nav-list">
+        <li><a class="nav-link" href="#portal-aluno">Portal do Aluno</a></li>
+        <li><a class="nav-link" href="#ead-nacional">EaD Nacional</a></li>
+        <li><a class="nav-link" href="#erp-academico">ERP Acadêmico</a></li>
+        <li>
+          <a class="nav-link" href="#status-cloud">
+            <span class="nav-status-dot" aria-hidden="true"></span>
+            Status Cloud
+          </a>
+        </li>
+      </ul>
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        style="width: 100%;"
+        data-demo-action="Portal do Aluno (SSO Institucional)"
+      >
+        Acessar Portal
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 3. Hero Principal -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">
+            Educação superior conectada em escala nacional.
+          </h1>
+          <p class="hero-lead">
+            O Centro Universitário Horizonte integra campus presencial inteligente,
+            ambiente virtual em nuvem AWS e gestão acadêmica unificada para estudantes,
+            docentes e polos em todo o Brasil.
+          </p>
+
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-demo-action="Portal do Aluno — Acesso ao AVA 2027/1"
+            >
+              Acessar Portal do Aluno
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12H19" />
+                <path d="M13 6L19 12L13 18" />
+              </svg>
+            </button>
+            <a href="#ead-nacional" class="btn btn-secondary">
+              Explorar EaD Nacional
+            </a>
+          </div>
+
+          <div class="hero-proof" aria-label="Indicadores institucionais">
+            <span class="proof-item">
+              <svg class="proof-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17L4 12" />
+              </svg>
+              <strong>99,95%</strong> disponibilidade
+            </span>
+            <span class="proof-item">
+              <svg class="proof-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17L4 12" />
+              </svg>
+              <strong>27 UFs</strong> atendidas via CDN
+            </span>
+            <span class="proof-item">
+              <svg class="proof-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17L4 12" />
+              </svg>
+              <strong>AWS</strong> infraestrutura nativa
+            </span>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            id="hero-campus-img"
+            src="./assets/banner-campus.png"
+            alt="Campus tecnológico moderno do Centro Universitário Horizonte com edifícios espelhados, áreas verdes e estudantes circulando"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>Campus Horizonte — Centro de Inovação e Engenharia</span>
+            <span class="media-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              IoT Campus Online
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Seção de Destaque da EaD + 3 Cards -->
+    <section id="ead-nacional" class="ead-section">
+      <div class="container">
+        <div class="ead-header">
+          <h2 class="ead-title">
+            Plataforma EaD nacional construída para continuidade acadêmica.
+          </h2>
+          <p class="ead-description">
+            Videoaulas em alta definição, avaliações síncronas e laboratórios virtuais
+            operando sobre nuvem elástica com distribuição nacional e telemetria integrada
+            ao campus físico.
+          </p>
+        </div>
+
+        <figure class="ead-showcase">
+          <img
+            id="ead-banner-img"
+            src="./assets/banner-ead.png"
+            alt="Mapa conectado do Brasil representando a infraestrutura de ensino a distância em nuvem do Centro Universitário Horizonte"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+        </figure>
+
+        <div class="ead-cards">
+          <article class="feature-card">
+            <div class="feature-head">
+              <span class="feature-icon feature-icon--emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3L20 7V12C20 16.97 16.58 20.66 12 22C7.42 20.66 4 16.97 4 12V7L12 3Z" />
+                  <path d="M9 12L11 14L15.5 9.5" />
+                </svg>
+              </span>
+              <span class="feature-metric">SLA 99,95%</span>
+            </div>
+            <h3>Alta Disponibilidade 99,95%</h3>
+            <p>
+              Arquitetura redundante em múltiplas zonas na AWS com failover automatizado,
+              mantendo matrículas, aulas ao vivo e provas digitais estáveis mesmo em picos de acesso.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9H20.4" />
+                  <path d="M3.6 15H20.4" />
+                  <path d="M12 3C14.5 5.7 15.8 8.7 15.8 12C15.8 15.3 14.5 18.3 12 21C9.5 18.3 8.2 15.3 8.2 12C8.2 8.7 9.5 5.7 12 3Z" />
+                </svg>
+              </span>
+              <span class="feature-metric">Edge Brasil</span>
+            </div>
+            <h3>Acesso Nacional via CDN</h3>
+            <p>
+              Entrega de conteúdos multimídia e ambiente virtual em pontos de borda distribuídos
+              pelo país, reduzindo latência para alunos e polos regionais em qualquer estado.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <span class="feature-icon feature-icon--emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="7" width="10" height="10" rx="2" />
+                  <path d="M9 3V7M15 3V7M9 17V21M15 17V21M3 9H7M3 15H7M17 9H21M17 15H21" />
+                </svg>
+              </span>
+              <span class="feature-metric">Tempo real</span>
+            </div>
+            <h3>Monitoramento IoT no Campus</h3>
+            <p>
+              Sensores conectados monitoram climatização, consumo energético, controle de acesso
+              e ocupação dos laboratórios com alertas automatizados para a equipe de operações.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Portais Institucionais & Status Cloud -->
+    <section class="systems-section">
+      <div class="container systems-grid">
+        <div>
+          <h2 class="section-heading">Acesso rápido aos serviços acadêmicos</h2>
+          <p class="section-sub">
+            Sistemas integrados com autenticação única institucional para acompanhamento
+            acadêmico, administrativo e operacional.
+          </p>
+
+          <div class="portal-list">
+            <div id="portal-aluno" class="portal-row">
+              <div>
+                <h3>Portal do Aluno &amp; Ambiente Virtual (AVA)</h3>
+                <p>Disciplinas, notas, frequência, biblioteca digital e transmissões ao vivo.</p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-demo-action="Portal do Aluno"
+              >
+                Abrir portal
+              </button>
+            </div>
+
+            <div id="erp-academico" class="portal-row">
+              <div>
+                <h3>ERP Acadêmico &amp; Secretaria Digital</h3>
+                <p>Matrículas, emissão de diplomas digitais, protocolos e gestão docente.</p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-demo-action="ERP Acadêmico"
+              >
+                Acessar ERP
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="status-cloud" class="status-panel" aria-label="Status dos serviços em nuvem">
+          <div class="status-panel-head">
+            <h3 class="status-panel-title">Status Cloud</h3>
+            <span class="status-pill">
+              <span class="nav-status-dot" aria-hidden="true"></span>
+              Todos os sistemas operacionais
+            </span>
+          </div>
+
+          <ul class="status-list">
+            <li class="status-item">
+              <span class="status-service">Plataforma EaD (AWS sa-east-1)</span>
+              <span class="status-meta">99,98% · 24 ms</span>
+            </li>
+            <li class="status-item">
+              <span class="status-service">CDN Videoaulas Nacional</span>
+              <span class="status-meta">99,99% · 18 ms</span>
+            </li>
+            <li class="status-item">
+              <span class="status-service">ERP Acadêmico &amp; Matrículas</span>
+              <span class="status-meta">99,96% · 31 ms</span>
+            </li>
+            <li class="status-item">
+              <span class="status-service">Gateway IoT — Campus Sede</span>
+              <span class="status-meta">Online · 142 nós</span>
+            </li>
+          </ul>
+
+          <p class="status-footnote">
+            Telemetria ilustrativa para demonstração institucional de CI/CD.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Rodapé Institucional -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">Centro Universitário Horizonte — Portal Acadêmico &amp; EaD</p>
+          <p class="footer-copy">
+            Instituição de Ensino Superior credenciada para graduação, pós-graduação e
+            ensino a distância em todo o território nacional.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Links institucionais do rodapé">
+          <a href="#portal-aluno">Portal do Aluno</a>
+          <a href="#ead-nacional">EaD Nacional</a>
+          <a href="#erp-academico">ERP Acadêmico</a>
+          <a href="#status-cloud">Status Cloud</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Centro Universitário Horizonte. Ambiente demonstrativo de engenharia de software.</span>
+        <span class="deploy-version">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="deploy-version-text">Versão 1.0.0 — Deploy automatizado via GitHub Actions</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast discreto para botões fictícios -->
+  <div id="demo-toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="demo-toast-msg"></span>
+  </div>
+
+  <script>
+    (function initHorizontePortal() {
+      // Aplica as constantes definidas no topo do arquivo (Demo CI/CD)
+      const bannerEl = document.getElementById("banner-aviso-texto");
+      if (bannerEl && typeof BANNER_AVISO_TEXTO === "string") {
+        bannerEl.textContent = BANNER_AVISO_TEXTO;
+      }
+
+      const heroImgEl = document.getElementById("hero-campus-img");
+      if (heroImgEl && typeof IMAGEM_HERO_CAMPUS === "string") {
+        heroImgEl.src = IMAGEM_HERO_CAMPUS;
+      }
+
+      const eadImgEl = document.getElementById("ead-banner-img");
+      if (eadImgEl && typeof IMAGEM_SECAO_EAD === "string") {
+        eadImgEl.src = IMAGEM_SECAO_EAD;
+      }
+
+      const versionEl = document.getElementById("deploy-version-text");
+      if (versionEl && typeof VERSAO_DEPLOY === "string") {
+        versionEl.textContent = VERSAO_DEPLOY;
+      }
+
+      // Menu mobile acessível
+      const toggleBtn = document.getElementById("menu-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener("click", function () {
+          const isOpen = drawer.classList.toggle("is-open");
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        drawer.querySelectorAll("a, button").forEach(function (el) {
+          el.addEventListener("click", function () {
+            drawer.classList.remove("is-open");
+            toggleBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Feedback visual discreto para ações fictícias (sem backend)
+      const toastEl = document.getElementById("demo-toast");
+      const toastMsgEl = document.getElementById("demo-toast-msg");
+      let toastTimer = null;
+
+      function showToast(label) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = label + " — link demonstrativo (página estática sem backend).";
+        toastEl.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 3400);
+      }
+
+      document.querySelectorAll("[data-demo-action]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showToast(btn.getAttribute("data-demo-action") || "Serviço institucional");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
