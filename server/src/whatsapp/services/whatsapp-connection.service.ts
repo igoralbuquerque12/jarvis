@@ -9,6 +9,7 @@ import type {
   ConnectionState,
   DisconnectReason,
   WASocket,
+  WAVersion,
 } from '@whiskeysockets/baileys';
 import pino from 'pino';
 import QRCode from 'qrcode';
@@ -17,6 +18,8 @@ import { BaileysAuthStore } from '../auth/baileys-auth.store';
 import { WhatsappReceiverService } from './whatsapp-receiver.service';
 
 type BaileysModule = typeof import('@whiskeysockets/baileys');
+
+const WA_VERSION_FETCH_TIMEOUT_MS = 10_000;
 
 @Injectable()
 export class WhatsappConnectionService
@@ -70,8 +73,10 @@ export class WhatsappConnectionService
       const { state, saveCreds } =
         await this.authStore.createAuthenticationState();
       const { makeWASocket } = await this.getBaileysModule();
+      const version = await this.resolveWaWebVersion();
       const socket = makeWASocket({
         auth: state,
+        version,
         printQRInTerminal: false,
         logger: pino({ level: 'silent' }),
       });
@@ -186,6 +191,23 @@ export class WhatsappConnectionService
         this.getErrorMessage(error),
       );
     }
+  }
+
+  // WhatsApp rejects outdated WA Web versions with a 405 "Connection Failure",
+  // and the version bundled with Baileys goes stale between releases, so the
+  // current one is fetched on every connect. On failure Baileys falls back to
+  // its bundled version.
+  private async resolveWaWebVersion(): Promise<WAVersion> {
+    const { fetchLatestWaWebVersion } = await this.getBaileysModule();
+    const { version, isLatest } = await fetchLatestWaWebVersion({
+      signal: AbortSignal.timeout(WA_VERSION_FETCH_TIMEOUT_MS),
+    });
+    if (!isLatest) {
+      this.logger.warn(
+        `Could not fetch the latest WhatsApp Web version. Using the bundled one: ${version.join('.')}.`,
+      );
+    }
+    return version;
   }
 
   private async getBaileysModule(): Promise<BaileysModule> {
