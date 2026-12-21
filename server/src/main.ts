@@ -2,7 +2,12 @@ import express from 'express';
 import { ConsoleLogger, Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import {
+  AUTH_BASE_PATH,
+  MCP_AUTHORIZE_ENDPOINT,
+} from './auth/constants/mcp-oauth.constant';
 import { BetterAuthService } from './auth/services/better-auth.service';
+import { McpAuthorizeGateService } from './mcp/services/mcp-authorize-gate.service';
 import { toNodeHandler } from 'better-auth/node';
 
 const logger = new Logger('Bootstrap');
@@ -28,8 +33,14 @@ async function bootstrap() {
   });
 
   const authService = app.get(BetterAuthService);
+  const mcpAuthorizeGate = app.get(McpAuthorizeGateService);
 
-  app.use('/api/auth', toNodeHandler(authService.instance));
+  // Must run before better-auth sees an MCP authorize request (see the gate).
+  app.use(
+    `${AUTH_BASE_PATH}${MCP_AUTHORIZE_ENDPOINT}`,
+    mcpAuthorizeGate.middleware,
+  );
+  app.use(AUTH_BASE_PATH, toNodeHandler(authService.instance));
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 

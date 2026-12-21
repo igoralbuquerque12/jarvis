@@ -14,6 +14,7 @@ import { ApiKeysModule } from './api-keys/api-keys.module';
 import { PublicApiModule } from './public-api/public-api.module';
 import { HealthCheckModule } from './health-check/health-check.module';
 import { DatabaseInformationModule } from './database-information/database-information.module';
+import { McpModule } from './mcp/mcp.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { DatabaseInformationModule } from './database-information/database-infor
     PublicApiModule,
     HealthCheckModule,
     DatabaseInformationModule,
+    McpModule,
   ],
   controllers: [],
   providers: [],
