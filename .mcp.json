@@ -1,0 +1,19 @@
+{
+    "mcpServers": {
+        "n8n-workflows": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "npm@11",
+                "exec",
+                "--yes",
+                "--package=github:igoralbuquerque12/n8n-workflows-mcp#2b08835eb846bafefe533f4877367a1b490ee70f",
+                "--",
+                "n8n-workflows-mcp",
+                "--dotenv=.env.n8n"
+            ],
+            "env": {}
+        }
+    }
+}
