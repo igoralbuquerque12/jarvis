@@ -122,6 +122,41 @@ describe('AssistantToolDispatcherService', () => {
     expect(events.execute).not.toHaveBeenCalled();
   });
 
+  it('runs a call for a profile without a run (MCP) and without runId', async () => {
+    const { dispatcher, runs, events, toolsService } = makeDispatcher();
+
+    await expect(
+      dispatcher.executeForProfile(profile, {
+        tool: 'events',
+        operation: 'create_event',
+        data: { content: 'x' },
+      }),
+    ).resolves.toEqual({ ok: 'events' });
+
+    expect(runs.findActive).not.toHaveBeenCalled();
+    expect(toolsService.forProfile).toHaveBeenCalledWith(profile);
+    expect(events.execute).toHaveBeenCalledWith(
+      profile.id,
+      'create_event',
+      { content: 'x' },
+      {},
+    );
+  });
+
+  it('applies the plan check to calls without a run too', async () => {
+    const { dispatcher, events } = makeDispatcher();
+
+    await expect(
+      dispatcher.executeForProfile(profile, {
+        tool: 'database_information',
+        operation: 'search_knowledge',
+      }),
+    ).rejects.toMatchObject({
+      response: { code: 'unsupported_operation' },
+    });
+    expect(events.execute).not.toHaveBeenCalled();
+  });
+
   it('refuses to act on a finished run', async () => {
     const { dispatcher, runs, events } = makeDispatcher();
     runs.findActive.mockRejectedValue(

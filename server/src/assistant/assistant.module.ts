@@ -42,6 +42,10 @@ import { AiModule } from '../ai/ai.module';
     AssistantMessageService,
     AssistantAudioService,
   ],
-  exports: [AssistantMainService],
+  exports: [
+    AssistantMainService,
+    AssistantToolsService,
+    AssistantToolDispatcherService,
+  ],
 })
 export class AssistantModule {}

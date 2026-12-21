@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import type { Profile } from '@prisma/client';
 
 import {
   unsupportedOperation,
   unsupportedTool,
 } from '../../core/errors/m2m.errors';
+import type { AssistantToolContext } from '../tools/tool-handler';
 import { AssistantRunService } from './assistant-run.service';
 import { AssistantToolRegistry } from './assistant-tool-registry.service';
 import { AssistantToolsService } from './assistant-tools.service';
@@ -15,9 +17,10 @@ export interface ToolCall {
 }
 
 /**
- * Single entry point of every assistant tool call. The profile comes from
- * the run (never from the model) and the plan is enforced here too, not only
- * by narrowing the catalogue n8n receives.
+ * Single entry point of every assistant tool call, from n8n (a run) or from
+ * an MCP client. The profile comes from the caller's credentials (never from
+ * the model) and the plan is enforced here too, not only by narrowing the
+ * catalogue the model receives.
  */
 @Injectable()
 export class AssistantToolDispatcherService {
@@ -27,8 +30,18 @@ export class AssistantToolDispatcherService {
     private readonly assistantToolRegistry: AssistantToolRegistry,
   ) {}
 
-  async execute(runId: string, { tool, operation, data = {} }: ToolCall) {
+  /** n8n path: the profile is the owner of the active run. */
+  async execute(runId: string, call: ToolCall) {
     const { profile } = await this.assistantRunService.findActive(runId);
+
+    return this.executeForProfile(profile, call, { runId });
+  }
+
+  async executeForProfile(
+    profile: Pick<Profile, 'id' | 'subscriptionId'>,
+    { tool, operation, data = {} }: ToolCall,
+    context: AssistantToolContext = {},
+  ) {
     const { tools } = await this.assistantToolsService.forProfile(profile);
 
     const descriptor = tools.find((item) => item.name === tool);
@@ -42,6 +55,6 @@ export class AssistantToolDispatcherService {
 
     return this.assistantToolRegistry
       .get(tool)
-      .execute(profile.id, operation, data, { runId });
+      .execute(profile.id, operation, data, context);
   }
 }

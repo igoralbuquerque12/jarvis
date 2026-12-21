@@ -18,9 +18,12 @@ export interface AssistantToolHandler {
   ): Promise<unknown>;
 }
 
-/** Facts about the call that come from the run, never from the model. */
+/**
+ * Facts about the call that come from the caller, never from the model.
+ * `runId` is set for WhatsApp runs (n8n) and absent for MCP calls.
+ */
 export interface AssistantToolContext {
-  runId: string;
+  runId?: string;
 }
 
 /** Marks a provider as the handler of the tool with the given name. */
