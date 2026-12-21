@@ -311,6 +311,16 @@ export function IconActivity(props: IconProps) {
   );
 }
 
+export function IconPlug(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M9 2v5M15 2v5" />
+      <path d="M6 7h12v4a6 6 0 01-12 0V7z" />
+      <path d="M12 17v5" />
+    </svg>
+  );
+}
+
 export function IconLock(props: IconProps) {
   return (
     <svg {...base(props)}>
