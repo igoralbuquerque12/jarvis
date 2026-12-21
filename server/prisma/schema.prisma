@@ -15,16 +15,19 @@ model WhatsappAuth {
 }
 
 model User {
-  id            String    @id
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  accounts      Account[]
-  sessions      Session[]
-  profile       Profile?
+  id                String             @id
+  name              String
+  email             String             @unique
+  emailVerified     Boolean            @default(false)
+  image             String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  accounts          Account[]
+  sessions          Session[]
+  profile           Profile?
+  oauthApplications OauthApplication[]
+  oauthAccessTokens OauthAccessToken[]
+  oauthConsents     OauthConsent[]
 
   @@map("user")
 }
@@ -77,6 +80,66 @@ model Verification {
   @@map("verification")
 }
 
+// The three oauth_* tables belong to the better-auth `mcp` plugin (Jarvis as
+// the OAuth server of the MCP connectors). Field names follow the plugin's
+// schema; only the table names are ours.
+model OauthApplication {
+  id             String             @id
+  name           String?
+  icon           String?
+  metadata       String?
+  clientId       String             @unique
+  clientSecret   String?
+  redirectUrls   String
+  type           String
+  disabled       Boolean?           @default(false)
+  userId         String?
+  user           User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessTokens   OauthAccessToken[]
+  consents       OauthConsent[]
+  mcpConnections McpConnection[]
+  createdAt      DateTime
+  updatedAt      DateTime
+
+  @@index([userId])
+  @@map("oauth_application")
+}
+
+model OauthAccessToken {
+  id                    String           @id
+  accessToken           String           @unique
+  refreshToken          String           @unique
+  accessTokenExpiresAt  DateTime
+  refreshTokenExpiresAt DateTime
+  clientId              String
+  client                OauthApplication @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  userId                String?
+  user                  User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scopes                String
+  createdAt             DateTime
+  updatedAt             DateTime
+
+  @@index([clientId])
+  @@index([userId])
+  @@map("oauth_access_token")
+}
+
+model OauthConsent {
+  id           String           @id
+  clientId     String
+  client       OauthApplication @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scopes       String
+  consentGiven Boolean
+  createdAt    DateTime
+  updatedAt    DateTime
+
+  @@index([clientId])
+  @@index([userId])
+  @@map("oauth_consent")
+}
+
 model Profile {
   id                   String                @id @default(uuid()) @db.Uuid
   userId               String?               @unique
@@ -97,6 +160,7 @@ model Profile {
   knowledgeChunks      KnowledgeChunk[]
   knowledgeSearchLogs  KnowledgeSearchLog[]
   assistantRuns        AssistantRun[]
+  mcpConnections       McpConnection[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 
@@ -343,4 +407,23 @@ model KnowledgeSearchLog {
 
   @@index([profileId, createdAt])
   @@map("knowledge_search_logs")
+}
+
+// One row per (profile, MCP client) the user authorized on the consent
+// screen. Holds which tool groups that client may use; without a row the
+// client's tokens are refused (fail closed).
+model McpConnection {
+  id          String           @id @default(uuid()) @db.Uuid
+  profileId   String           @db.Uuid
+  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  clientId    String
+  client      OauthApplication @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  permissions String[]
+  lastUsedAt  DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([profileId, clientId])
+  @@index([clientId])
+  @@map("mcp_connections")
 }

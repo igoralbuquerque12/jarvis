@@ -3,6 +3,7 @@ import { AppShell } from './components/layout/app-shell';
 import { RequireAuth } from './components/layout/require-auth';
 import { LoginPage } from './features/auth/login-page';
 import { ResetPasswordPage } from './features/auth/reset-password-page';
+import { ConnectPage } from './features/connections/connect-page';
 import { DashboardPage } from './features/dashboard/dashboard-page';
 import { EventsPage } from './features/events/events-page';
 import { FinanceShell } from './features/finance/finance-shell';
@@ -15,6 +16,7 @@ import { PlansPage } from './features/plans/plans-page';
 import { ProfilePage } from './features/profile/profile-page';
 import { ApiDocsPage } from './features/settings/pages/api-docs-page';
 import { ApiKeysPage } from './features/settings/pages/api-keys-page';
+import { ConnectedAppsPage } from './features/settings/pages/connected-apps-page';
 import { HealthCheckPage } from './features/settings/pages/health-check-page';
 import { KnowledgePage } from './features/settings/pages/knowledge-page';
 import { SettingsShell } from './features/settings/settings-shell';
@@ -41,6 +43,8 @@ export default function App() {
       <Route path="/" element={<Navigate replace to="/dashboard" />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+      {/* MCP connection: login and consent for an AI app (Claude, ChatGPT…) */}
+      <Route path="/conectar" element={<ConnectPage />} />
       <Route
         path="/dashboard"
         element={
@@ -104,6 +108,16 @@ export default function App() {
           <ProtectedPage>
             <SettingsShell>
               <KnowledgePage />
+            </SettingsShell>
+          </ProtectedPage>
+        }
+      />
+      <Route
+        path="/configuracoes/apps-conectados"
+        element={
+          <ProtectedPage>
+            <SettingsShell>
+              <ConnectedAppsPage />
             </SettingsShell>
           </ProtectedPage>
         }

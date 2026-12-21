@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert } from '../../components/ui/alert';
 import { Button } from '../../components/ui/button';
 import { Field, TextInput } from '../../components/ui/field';
@@ -36,8 +36,23 @@ const HEADINGS: Record<Mode, { title: string; subtitle: string }> = {
   },
 };
 
+/**
+ * Where to go after logging in. Only paths inside this app are accepted, so
+ * a crafted link cannot bounce the user to another site.
+ */
+function readNextPath(value: string | null): string | null {
+  if (!value || !value.startsWith('/') || value.startsWith('//')) {
+    return null;
+  }
+
+  return value.includes('\\') ? null : value;
+}
+
 export function LoginPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const nextPath = readNextPath(searchParams.get('next'));
+  const connectingApp = nextPath?.startsWith('/conectar') ?? false;
   const { data: session, isPending } = authClient.useSession();
 
   const [mode, setMode] = useState<Mode>('signIn');
@@ -53,7 +68,7 @@ export function LoginPage() {
   }
 
   if (session) {
-    return <Navigate replace to="/dashboard" />;
+    return <Navigate replace to={nextPath ?? '/dashboard'} />;
   }
 
   function switchMode(next: Mode) {
@@ -71,10 +86,10 @@ export function LoginPage() {
     try {
       if (mode === 'signIn') {
         await signInWithEmail(email, password);
-        navigate('/dashboard', { replace: true });
+        navigate(nextPath ?? '/dashboard', { replace: true });
       } else if (mode === 'signUp') {
         await signUpWithEmail(name.trim(), email, password);
-        navigate('/dashboard', { replace: true });
+        navigate(nextPath ?? '/dashboard', { replace: true });
       } else {
         await requestPasswordReset(email);
         setNotice(
@@ -88,7 +103,14 @@ export function LoginPage() {
     }
   }
 
-  const heading = HEADINGS[mode];
+  const heading =
+    connectingApp && mode !== 'forgot'
+      ? {
+          ...HEADINGS[mode],
+          subtitle:
+            'Entre na sua conta do Jarvis para conectar o aplicativo de IA que pediu acesso.',
+        }
+      : HEADINGS[mode];
   const submitLabel =
     mode === 'signIn' ? 'Entrar' : mode === 'signUp' ? 'Criar conta' : 'Enviar link';
 

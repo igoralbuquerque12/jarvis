@@ -4223,3 +4223,196 @@ details summary {
   animation-duration: 0.24s;
   animation-timing-function: var(--ease-out);
 }
+
+/* ------------------------------------------------------------
+   Conectar apps de IA (MCP): autorização e apps conectados
+   ------------------------------------------------------------ */
+
+.auth__form-col--wide {
+  max-width: 440px;
+  gap: 20px;
+}
+
+/* Consent screen: a compact mark keeps the decision above the fold. */
+.auth__form-col--wide .auth__mark {
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+}
+
+.auth__form-col--wide .auth__mark .persona {
+  width: 64px;
+}
+
+.auth__form-col--wide .auth__card-head {
+  margin-bottom: 18px;
+}
+
+.connect-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: var(--text-base);
+  color: var(--ink-soft);
+}
+
+.consent__facts {
+  margin: 0 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.consent__facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.consent__facts > div:last-child {
+  border-bottom: none;
+}
+
+.consent__facts dt {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.consent__facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.consent__empty {
+  margin-top: 10px;
+}
+
+.consent__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .consent__buttons {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stacked: the decision the user came for goes first. */
+  .consent__buttons .btn--primary {
+    order: -1;
+  }
+}
+
+.consent__note {
+  margin-top: 18px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.perm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.perm-list__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.perm-list__item:last-child {
+  border-bottom: none;
+}
+
+.perm-list__item .switch {
+  margin-top: 2px;
+}
+
+.perm-list__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.perm-list__label {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.perm-list__description {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.perm-list__warning {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-soft);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--warning);
+}
+
+.mcp-row .hc-row__icon {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.mcp-row .hc-row__head {
+  flex-wrap: wrap;
+}
+
+.mcp-row__perms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mcp-row__none,
+.mcp-row__meta {
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+}
+
+.mcp-page__error {
+  margin-bottom: 12px;
+}
+
+.mcp-guide {
+  display: grid;
+  gap: 14px;
+}
+
+.mcp-guide__code {
+  display: grid;
+  gap: 12px;
+}
+
+/* The guide sits in the narrow column: one step per line. */
+.mcp-guide__steps {
+  grid-template-columns: 1fr;
+}

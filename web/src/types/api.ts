@@ -285,3 +285,31 @@ export interface DatabaseInformation {
 export interface DatabaseInformationPayload {
   content: string;
 }
+
+/** Tool group an MCP client may use. Mirrors `MCP_PERMISSIONS` on the server. */
+export type McpPermission = 'events' | 'finance' | 'knowledge' | 'whatsapp';
+
+/** An AI app (Claude, ChatGPT, Gemini…) connected to Jarvis over MCP. */
+export interface McpConnection {
+  id: string;
+  /** Name the app gave itself when it registered (not verified). */
+  clientName: string;
+  /** Where the app receives its codes, e.g. "claude.ai". */
+  redirectHosts: string[];
+  permissions: McpPermission[];
+  createdAt: string;
+  lastUsedAt: string | null;
+}
+
+/** What the consent screen shows for a pending authorization. */
+export interface McpConsentRequest {
+  clientName: string;
+  redirectHost: string;
+  permissions: McpPermission[];
+  reconnecting: boolean;
+}
+
+/** Where the browser goes after the user decides on the consent screen. */
+export interface McpConsentDecision {
+  redirectUri: string;
+}

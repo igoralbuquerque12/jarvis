@@ -219,6 +219,15 @@ Mantenha o projeto no Neon por alguns dias, ate o Postgres local estar estavel; 
 
 Se precisar voltar atras, um rollback so da imagem (`JARVIS_VERSION=<1.0.x>`) nao basta: o `compose.yml` atualizado continua injetando a URL do `postgres` local. Para voltar ao Neon e preciso reverter tambem o `compose.yml` e o `server/.env`.
 
+## 7. Conector MCP (Claude, ChatGPT, Gemini) — versao 1.3.0
+
+O endpoint `https://<API_DOMAIN>/mcp` e os documentos `https://<API_DOMAIN>/.well-known/oauth-*` sao publicos de proposito e ja passam pelo mesmo roteador do Traefik da API: nao ha label nem porta nova. Tambem nao ha variavel de ambiente nova, mas duas existentes passam a importar para o OAuth:
+
+- `BETTER_AUTH_URL` precisa ser exatamente `https://<API_DOMAIN>` (sem barra no fim): vira o emissor do OAuth e o endereco que os apps recebem na descoberta.
+- `WEB_ORIGIN` precisa apontar para o web publicado: o login e a tela de autorizacao ficam em `<WEB_ORIGIN>/conectar`.
+
+A migration `add_mcp_oauth` roda sozinha no servico `migrate`. O n8n nao muda. Depois do deploy, confira: `curl -s https://<API_DOMAIN>/.well-known/oauth-protected-resource/mcp` deve devolver `"resource": "https://<API_DOMAIN>/mcp"`. Fluxos e decisoes: `docs/changes/2026-12-20-mcp-conectores-ia.md`.
+
 ## Operacao
 
 ```bash
